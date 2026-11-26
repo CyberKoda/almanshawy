@@ -1,2 +1,2 @@
 <?php
-define('PATH', '');
+define('PATH', '/gama/new_projct');
