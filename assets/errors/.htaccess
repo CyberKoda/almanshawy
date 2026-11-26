@@ -1,0 +1,2 @@
+Deny from all
+ErrorDocument 403 /gama/new_projct/koko.php

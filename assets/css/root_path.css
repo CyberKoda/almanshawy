@@ -1,0 +1,1194 @@
+/* ///////////////////////////////////////////////////assign_ticket.php///////////////////////////////////////////////////// */
+
+.page-header {
+    
+    position: -webkit-sticky;
+    
+    position: sticky;
+    top: 0px;    
+    z-index: 1000; 
+}
+
+.success-msg {
+    background-color: #ecfdf5;
+    color: green;
+    border: 1px solid #a7f3d0;
+    border-right: 5px solid #10b981;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1);
+   display: grid;
+   place-items:center;
+    
+}
+
+
+.main-content {
+        background-color: #f4f6f9;
+        padding: 30px 20px;
+        min-height: calc(100vh - 140px);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .tickets-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        background-color: #0d2b4e;
+        color: #ffffff;
+        padding: 20px 25px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        border-right: 5px solid #e0b422;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-header h2 {
+        margin: 0;
+        font-size: 22px;
+        color: #ffffff;
+    }
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-back {
+    background-color: #e0b422;
+    color: #0d2b4e;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #f3c62f;
+}
+
+    .tickets-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 20px;
+    }
+
+    /* كارت البلاغ الواحد */
+    .ticket-card {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        transition: box-shadow 0.2s ease, -webkit-transform 0.2s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, -webkit-transform 0.2s ease;
+    }
+
+    .ticket-card:hover {
+        -webkit-transform: translateY(-4px);
+                transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(13, 43, 78, 0.12);
+    }
+
+    /* رأس الكارت */
+    .ticket-header {
+        background-color: #0d2b4e;
+        color: #ffffff;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .ticket-id {
+        font-weight: bold;
+        color: #e0b422;
+        font-size: 16px;
+    }
+
+    .ticket-status {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* ألوان الحالات */
+    .status-pending {
+        background-color: #f59e0b;
+        color: #fff;
+    }
+
+    .status-progress {
+        background-color: #3b82f6;
+        color: #fff;
+    }
+
+    .status-completed {
+        background-color: #10b981;
+        color: #fff;
+    }
+
+    .status-rejected {
+        background-color: #ef4444;
+        color: #fff;
+    }
+
+    /* صورة البلاغ */
+    .ticket-image-box {
+        width: 100%;
+        height: 190px;
+        background-color: #e2e8f0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ticket-image-box img {
+        width: 100%;
+        height: 100%;
+        -o-object-fit: cover;
+           object-fit: cover;
+        display: block;
+    }
+
+    .ticket-category-badge {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background-color: rgba(13, 43, 78, 0.9);
+        color: #e0b422;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    /* محتوى البلاغ */
+    .ticket-body {
+        padding: 18px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ticket-info-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #334155;
+        border-bottom: 1px dashed #e2e8f0;
+        padding-bottom: 6px;
+    }
+
+    .ticket-info-row strong {
+        color: #0d2b4e;
+    }
+
+    .ticket-desc {
+        background-color: #f8fafc;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        color: #475569;
+        line-height: 1.5;
+        border-right: 3px solid #0d2b4e;
+        margin-top: 4px;
+    }
+
+    .ticket-reject-box {
+        background-color: #fef2f2;
+        color: #b91c1c;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        border-right: 3px solid #ef4444;
+    }
+
+    /* تذييل الكارت */
+    .ticket-footer {
+        background-color: #f8fafc;
+        padding: 12px 18px;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .ticket-cost {
+        font-weight: bold;
+        color: #0d2b4e;
+        font-size: 14px;
+    }
+
+    /* دعم الشاشات المتوسطة والتابلت */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .page-header {
+        padding: 15px 18px;
+        margin-bottom: 20px;
+    }
+
+    .page-header h2 {
+        font-size: 19px;
+    }
+
+    .tickets-grid {
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 15px;
+    }
+}
+
+/* تنسيق فورم إسناد الفني */
+.ticket-assign-box {
+    padding: 12px 18px;
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.tech-select {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #0d2b4e;
+    background-color: #f8fafc;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.tech-select:focus {
+    border-color: #0d2b4e;
+    background-color: #ffffff;
+}
+
+.btn-assign {
+    background-color: #0d2b4e;
+    color: #e0b422;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background-color 0.2s ease, -webkit-transform 0.1s ease;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease, transform 0.1s ease, -webkit-transform 0.1s ease;
+}
+
+.btn-assign:hover {
+    background-color: #163d6b;
+}
+
+.btn-assign:active {
+    -webkit-transform: scale(0.98);
+            transform: scale(0.98);
+}
+
+.ticket-reject-form {
+    padding: 10px 18px 14px 18px;
+    background-color: #fff5f5;
+    border-top: 1px dashed #fecaca;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.reject-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #7f1d1d;
+    background-color: #ffffff;
+    outline: none;
+    font-family: inherit;
+}
+
+.reject-input:focus {
+    border-color: #ef4444;
+}
+
+.btn-reject {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background-color 0.2s ease;
+}
+
+.btn-reject:hover {
+    background-color: #dc2626;
+}
+
+.tickets-nav-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background-color: #ffffff;
+    color: #0F2544;
+    border: 1px solid #cbd5e1;
+    border-bottom: 3px solid #C59B27;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: #0F2544;
+    color: #ffffff;
+    -webkit-transform: translateY(-2px);
+            transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .tickets-nav-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .tab-btn {
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .ticket-reject-form {
+        flex-direction: column;
+        padding: 10px 14px;
+    }
+
+    .reject-input,
+    .btn-reject {
+        width: 100%;
+    }
+}
+
+
+
+/* دعم شاشات الهواتف الصغيرة */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .tickets-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .page-header {
+        padding: 12px 15px;
+        border-right-width: 4px;
+    }
+
+    .page-header h2 {
+        font-size: 17px;
+    }
+
+    .ticket-header {
+        padding: 10px 14px;
+    }
+
+    .ticket-image-box {
+        height: 165px;
+    }
+
+    .ticket-body {
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .ticket-info-row {
+        flex-direction: column;
+        gap: 5px;
+        font-size: 13px;
+    }
+
+    .ticket-desc {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .ticket-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 10px 14px;
+        font-size: 12.5px;
+    }
+}
+
+/* دعم الشاشات الصغيرة للفورم */
+@media (max-width: 480px) {
+    .ticket-assign-box {
+        flex-direction: column;
+        padding: 10px 14px;
+    }
+
+    .tech-select,
+    .btn-assign {
+        width: 100%;
+    }
+}
+
+
+
+/* ///////////////////////////////////////////////////active_tickets.php///////////////////////////////////////////////////// */
+
+/* تنسيق أزرار التواصل أسفل الكارت */
+.ticket-contact-box {
+    padding: 12px 18px;
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-contact {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: bold;
+    transition: opacity 0.2s ease, -webkit-transform 0.1s ease;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    transition: opacity 0.2s ease, transform 0.1s ease, -webkit-transform 0.1s ease;
+}
+
+.btn-contact:hover {
+    opacity: 0.9;
+}
+
+.btn-contact:active {
+    -webkit-transform: scale(0.98);
+            transform: scale(0.98);
+}
+
+/* زر الفني (كحلي بكتابة ذهبية) */
+.btn-tech {
+    background-color: #0d2b4e;
+    color: #e0b422;
+}
+
+/* زر العميل (أبيض بإطار كحلي) */
+.btn-client {
+    background-color: #f8fafc;
+    color: #0d2b4e;
+    border: 1px solid #0d2b4e;
+}
+
+@media (max-width: 480px) {
+    .ticket-contact-box {
+        flex-direction: column;
+        padding: 10px 14px;
+    }
+}
+
+
+
+
+
+/* ///////////////////////////////////////////////////complete_tickets.php///////////////////////////////////////////////////////// */
+
+
+.ticket-cost-bar {
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    padding: 10px 18px;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ticket-cost {
+    font-weight: bold;
+    color: #0d2b4e;
+    font-size: 14px;
+}
+
+.btn-details {
+    background-color: #e0b422;
+    color: #0d2b4e;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.2s ease, -webkit-transform 0.1s ease;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease, transform 0.1s ease, -webkit-transform 0.1s ease;
+}
+
+.btn-details:hover {
+    background-color: #f3c62f;
+}
+
+.btn-details:active {
+    -webkit-transform: scale(0.97);
+            transform: scale(0.97);
+}
+/* ////////////////////////////////////////////////detelse_tickets.php////////////////////////////////////////////////////// */
+
+.details-container {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 0 15px;
+    direction: rtl;
+}
+
+/* الهيدر */
+.details-header {
+    background-color: #0d2b4e;
+    color: #ffffff;
+    padding: 20px 25px;
+    border-radius: 10px;
+    border-right: 5px solid #e0b422;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header-title h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+.badge-status {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    background-color: #e0b422;
+    color: #0d2b4e;
+}
+
+/* البطاقات */
+.details-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.details-card h3 {
+    margin: 0 0 18px 0;
+    color: #0d2b4e;
+    font-size: 1.15rem;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+/* شبكة المعلومات */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.info-item .label {
+    display: block;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.info-item .value {
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.phone-link {
+    color: #0d2b4e;
+    text-decoration: none;
+}
+
+.desc-box {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    border-right: 4px solid #0d2b4e;
+}
+
+.desc-box p {
+    margin: 6px 0 0 0;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* الصور */
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.image-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    background: #f8fafc;
+}
+
+.img-label {
+    display: block;
+    font-weight: bold;
+    color: #0d2b4e;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.image-box img {
+    width: 100%;
+    height: 220px;
+    -o-object-fit: cover;
+       object-fit: cover;
+    border-radius: 6px;
+}
+
+/* فورم الفني */
+.action-card {
+    border-top: 4px solid #10b981;
+}
+
+.finish-ticket-form .form-group {
+    margin-bottom: 15px;
+}
+
+.finish-ticket-form label {
+    display: block;
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.finish-ticket-form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.btn-submit-finish {
+    width: 100%;
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit-finish:hover {
+    background-color: #059669;
+}
+
+/* ملخص التكاليف */
+.cost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.cost-item {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cost-item span {
+    display: block;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.cost-item strong {
+    font-size: 1.1rem;
+    color: #0d2b4e;
+}
+
+.total-cost {
+    background: #fefce8;
+    border: 1px solid #e0b422;
+}
+
+.rating-summary {
+    background: #f8fafc;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.details-header{
+       position: -webkit-sticky;
+    
+    position: sticky;
+    top: 0px;    
+    z-index: 1000; 
+}
+
+/* فورم إضافة قطعة غيار */
+.add-part-form {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.part-input-group {
+    flex: 2;
+    min-width: 220px;
+}
+
+.qty-input-group {
+    flex: 1;
+    min-width: 110px;
+}
+
+.add-part-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #0d2b4e;
+    margin-bottom: 6px;
+}
+
+.add-part-form select,
+.add-part-form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.btn-add-part {
+    background-color: #0d2b4e;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    height: 40px;
+    transition: 0.3s;
+}
+
+.btn-add-part:hover {
+    background-color: #163d6b;
+}
+
+/* جدول القطع المستهلكة */
+.parts-table-wrapper {
+    overflow-x: auto;
+}
+
+.parts-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: 0.95rem;
+}
+
+.parts-table th {
+    background-color: #0d2b4e;
+    color: #ffffff;
+    padding: 12px;
+}
+
+.parts-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.parts-table tfoot td {
+    background-color: #fefce8;
+    border-top: 2px solid #e0b422;
+    color: #0d2b4e;
+}
+
+.parts-total-price {
+    color: #b45309;
+    font-size: 1.05rem;
+}
+
+.btn-delete-part {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-delete-part:hover {
+    background-color: #fecaca;
+}
+
+
+/* تنسيق قسم إضافة القطع اليدوية */
+.custom-part-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.custom-part-title {
+    margin: 0 0 15px 0;
+    font-size: 1.05rem;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* شبكة الحقول المرنة */
+.custom-part-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    background-color: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.custom-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.custom-input-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.custom-input-group input,
+.custom-input-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: #ffffff;
+    color: #1e293b;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-input-group input:focus,
+.custom-input-group select:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.btn-add-custom {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+    height: 38px;
+}
+
+.btn-add-custom:hover {
+    background-color: #0369a1;
+}
+
+/* التجاوب مع الشاشات المتوسطة والهواتف */
+@media (max-width: 992px) {
+    .custom-part-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .custom-input-group.name-col,
+    .custom-btn-group {
+        grid-column: span 2;
+    }
+    .btn-add-custom {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .custom-part-form {
+        grid-template-columns: 1fr;
+    }
+    .custom-input-group.name-col,
+    .custom-btn-group {
+        grid-column: span 1;
+    }
+}
+/* /////////////////////////////////////////////edit_profile.php///////////////////////////////////////////////////////// */
+
+
+
+
+/* === تنسيق حاوية ونموذج تعديل الحساب === */
+.ticket-container {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 0 15px;
+    direction: rtl;
+}
+
+.ticket-form {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 37, 68, 0.08);
+    border-top: 4px solid #D4AF37;
+    position: relative;
+}
+
+.ticket-form h2 {
+    margin: 0 0 25px 0;
+    color: #0F2544;
+    font-size: 1.45rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* زر الرجوع */
+.btn-back {
+    display: inline-block;
+    background-color: #D4AF37;
+    color: #0F2544;
+    text-decoration: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    transition: background-color 0.2s, -webkit-transform 0.1s;
+    transition: background-color 0.2s, transform 0.1s;
+    transition: background-color 0.2s, transform 0.1s, -webkit-transform 0.1s;
+}
+
+.btn-back:hover {
+    background-color: #c29e2b;
+}
+
+/* رسائل التنبيه (النجاح والخطأ) */
+.form-msg {
+    background-color: #f8fafc;
+    border: 1px solid currentColor;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* صفوف الحقول المزدوجة */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+/* مجموعة الحقل الواحد */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.form-row .input-group {
+    margin-bottom: 0;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.input-group input[type="text"],
+.input-group input[type="tel"],
+.input-group input[type="password"],
+.input-group input[type="number"],
+.input-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #0F2544;
+    box-shadow: 0 0 0 3px rgba(15, 37, 68, 0.12);
+}
+
+/* الحقول المعطلة (للعرض فقط) */
+.input-group input:disabled {
+    background-color: #f1f5f9 !important;
+    color: #64748b;
+    cursor: not-allowed;
+    border-color: #e2e8f0;
+}
+
+/* حقل رفع الصورة */
+.input-group input[type="file"] {
+    padding: 7px 10px;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* قائمة اختيار مباني المشرف */
+.dropdown-list {
+    background-color: #f8fafc;
+}
+
+.dropdown-item {
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #0F2544;
+    cursor: pointer;
+}
+
+/* زر الحفظ */
+.form-actions {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: #0F2544;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #1a3a68;
+}
+
+/* التجاوب مع شاشات الهواتف */
+@media (max-width: 640px) {
+    .ticket-form {
+        padding: 20px 16px;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
